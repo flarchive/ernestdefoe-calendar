@@ -1,0 +1,93 @@
+// ernestdefoe/calendar — admin styles. Scalar settings render via the standard
+// Flarum settings UI; the category manager below is custom.
+.CalendarAdmin {
+  margin-top: 20px;
+
+  // Core pulls the box to the left by a margin, onto its label right-to-left.
+  .checkbox { padding: 0; }
+  .checkbox input { position: static; margin: 0; }
+
+  &-categories { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  &-category {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px; border: 1px solid var(--control-bg); border-radius: 8px;
+    flex-wrap: wrap;
+    // Wraps under the colors on a phone instead of shrinking to a few letters.
+    input.FormControl { flex: 1 1 160px; min-width: 0; }
+  }
+  // A second line of the row: the category's RSVP buttons.
+  &-rsvp {
+    flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+    .checkbox { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-weight: normal; white-space: nowrap; }
+    input.FormControl { flex: 1 1 140px; min-width: 0; }
+  }
+  &-new { border-style: dashed; }
+
+  // colour control: a live swatch overlaying a native <input type=color>, plus quick presets
+  &-swatchWrap { position: relative; display: flex; align-items: center; gap: 6px; }
+  &-swatch {
+    width: 26px; height: 26px; border-radius: 6px; flex: none;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+  }
+  &-color {
+    position: absolute; inset-inline-start: 0; top: 0; width: 26px; height: 26px;
+    opacity: 0; cursor: pointer;
+  }
+  &-presets { display: inline-flex; gap: 3px; }
+  &-preset {
+    width: 16px; height: 16px; border: 0; border-radius: 4px; cursor: pointer; padding: 0;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    &:hover { transform: scale(1.15); }
+  }
+  // --alert-error-color is the TEXT colour on a red alert (white), so the bin
+  // was white-on-white (#9). --error-color is core's red: ≥3.6:1 against the
+  // button and page backgrounds in light and dark mode (WCAG 1.4.11 needs 3:1).
+  &-del { color: var(--error-color) !important; }
+}
+
+// On a phone the colors get a row of their own, and the name the whole next one.
+@media @phone {
+  .CalendarAdmin-category .CalendarAdmin-swatchWrap { flex-basis: 100%; }
+}
+
+// A followed calendar: name and address, and under them how it is doing.
+.CalendarFollow {
+  &-row {
+    input.CalendarFollow-name { flex: 1 1 150px; }
+    input.CalendarFollow-url { flex: 2 1 260px; text-align: start; }
+  }
+  &-line {
+    flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+    .checkbox { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-weight: normal; white-space: nowrap; }
+  }
+  &-status {
+    flex: 1 1 220px; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--muted-color); overflow-wrap: anywhere;
+    &.is-failed strong { color: var(--error-color); }
+  }
+  &-buttons { display: flex; gap: 6px; margin-inline-start: auto; }
+}
+
+// "These groups / these tags" settings: a ticked list, so it reads as pick-any.
+// Long tag lists scroll inside the box instead of stretching the page.
+.CalCheckList-items {
+  display: flex; flex-wrap: wrap; gap: 4px 18px;
+  max-height: 220px; overflow-y: auto;
+  padding: 8px 12px; border: 1px solid var(--control-bg); border-radius: var(--border-radius);
+  .checkbox { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-weight: normal; }
+}
+
+// The category under a FoF Badges trigger that counts Calendar events,
+// spaced like fof/badges' own tag filter and stacked on a phone.
+.TriggerBuilder-calendarCategory {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--control-bg);
+
+  // Three classes: fof/badges lays the modal's last .Form-group out in a row
+  // (`.BadgeEditModal .Form-group:last-child`), which put label, select and
+  // help side by side.
+  .TriggerBuilder & .Form-group { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+  .Select { max-width: 320px; }
+  .helpText { margin: 0; }
+}
